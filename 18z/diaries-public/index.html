@@ -31,8 +31,7 @@
       width: 100%;
       margin: 0 auto;
     }
-    ul,
-    ol {
+    ul, ol {
       width: 100%;
       box-sizing: border-box;
       padding-left: 2em;
@@ -107,12 +106,55 @@
       line-height: 1.9;
       color: #2d3a4b;
       margin-bottom: 24px;
+      overflow-wrap: anywhere;
     }
     .story-content p {
       margin-bottom: 14px;
     }
-    .story-content a{
-        text-decoration: none;
+    .story-content a {
+      text-decoration: none;
+    }
+    .story-content img,
+    .story-content video,
+    .story-content iframe,
+    .story-content embed,
+    .story-content object,
+    .story-content svg {
+      max-width: 100% !important;
+      height: auto !important;
+      display: block;
+      box-sizing: border-box;
+    }
+    .diary-video {
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+      box-shadow: 0 6px 18px rgba(44, 82, 130, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: #000;
+      margin: 16px 0;
+      outline: none;
+    }
+    .diary-video::-webkit-media-controls-panel {
+      background: rgba(31, 58, 107, 0.75);
+    }
+    .diary-video:focus {
+      box-shadow: 0 0 0 3px rgba(31, 58, 107, 0.2);
+    }
+    .video-wrap {
+      width: 100%;
+      margin: 18px 0;
+    }
+    .video-wrap .diary-video {
+      margin: 0 auto;
+    }
+    .video-caption {
+      text-align: center;
+      color: #4a5b6e;
+      font-size: 0.9rem;
+      margin-top: 8px;
     }
     .nav-area {
       display: flex;
@@ -184,7 +226,6 @@
       font-size: 0.9rem;
       color: #bbb;
     }
-
     .private-notice {
       background: #fef7e0;
       border-left: 6px solid #e6b800;
@@ -210,7 +251,6 @@
       margin-top: 4px;
       font-size: 0.85rem;
     }
-
     @media (max-width: 480px) {
       .header h1 {
         font-size: 2.0rem;
@@ -238,38 +278,6 @@
         text-align: center;
       }
     }
-    .diary-video {
-        max-width: 100%;
-        width: auto;
-        height: auto;
-        display: block;
-        border-radius: 8px;
-        box-shadow: 0 6px 18px rgba(44, 82, 130, 0.12);
-        border: 1px solid rgba(255,255,255,0.6);
-        background: #000;
-        margin: 16px 0;
-        outline: none;
-    }
-    .diary-video::-webkit-media-controls-panel {
-        background: rgba(31, 58, 107, 0.75);
-    }
-    .diary-video:focus {
-        box-shadow: 0 0 0 3px rgba(31, 58, 107, 0.2);
-    }
-    .video-wrap {
-        width: 100%;
-        margin: 18px 0;
-    }
-    .video-wrap .diary-video {
-        margin: 0 auto;
-    }
-    .video-caption {
-        text-align: center;
-        color: #4a5b6e;
-        font-size: 0.9rem;
-        margin-top: 8px;
-    }
-
   </style>
 </head>
 <body>
@@ -298,6 +306,7 @@
   var SUPABASE_URL = 'https://vrmxttqpaaodgqjlwfwq.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_IZEstYDnwdE2-EonDD_uhg_rhq314BL';
   var TOKEN_SALT = 'sbz_secret_salt_2025';
+  var SKIP_ID = 19;
 
   function hashToken(username, password, dateObj) {
     var y = dateObj.getFullYear();
@@ -438,9 +447,16 @@
     return diary && (diary.private === 1 || diary.private === true);
   }
 
+  function isDraftDiary(diary) {
+    return diary && diary.private === 2;
+  }
+
   function displayTitle(diary) {
     if (isPrivateDiary(diary)) {
       return '🔒 私密日记';
+    }
+    if (isDraftDiary(diary)) {
+      return '✍️ 正在编写中...';
     }
     return diary.test;
   }
@@ -470,15 +486,30 @@
     }
 
     var isPrivate = isPrivateDiary(currentDiary);
+    var isDraft = isDraftDiary(currentDiary);
 
     var prevDiary = null, nextDiary = null;
+    var currentIndex = -1;
     for (var i = 0; i < stories.length; i++) {
       if (stories[i].id === id) {
-        if (i > 0) prevDiary = stories[i - 1];
-        if (i < stories.length - 1) nextDiary = stories[i + 1];
+        currentIndex = i;
         break;
       }
     }
+
+    for (var j = currentIndex - 1; j >= 0; j--) {
+      if (stories[j].id !== SKIP_ID) {
+        prevDiary = stories[j];
+        break;
+      }
+    }
+    for (var k = currentIndex + 1; k < stories.length; k++) {
+      if (stories[k].id !== SKIP_ID) {
+        nextDiary = stories[k];
+        break;
+      }
+    }
+
     var html = '';
 
     if (isPrivate) {
@@ -488,6 +519,18 @@
           <div class="text">
             这是一篇私密日记
             <small>作者已将其设为私密，内容不可见</small>
+          </div>
+        </div>
+      `;
+    } else if (isDraft) {
+      html += `
+        <div class="story-title">✍️ 正在编写中...</div>
+        <div class="story-meta">📅 ${currentDiary.date || '日期不详'}</div>
+        <div class="private-notice" style="background:#e8f4fa;border-left-color:#2c6e8a;color:#1a4a5e;">
+          <span class="icon">✍️</span>
+          <div class="text">
+            这篇日记正在编写中
+            <small>作者还在努力，敬请期待</small>
           </div>
         </div>
       `;
@@ -509,7 +552,6 @@
       html += `<span class="btn btn-disabled">⬅ 已是第一篇</span>`;
     }
 
-    var currentIndex = stories.findIndex(function(s) { return s.id === id; });
     var position = currentIndex !== -1 ? currentIndex + 1 : '?';
     html += `<span class="nav-info">📖 ${position} / ${stories.length}</span>`;
 
