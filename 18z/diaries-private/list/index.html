@@ -67,31 +67,84 @@
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(44, 82, 130, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.6);
     }
+
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #e8edf5;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 200px;
+      padding: 10px 16px;
+      border: 2px solid #d0dae8;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      color: #2d3a4b;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: #1f3a6b;
+      box-shadow: 0 0 0 3px rgba(31, 58, 107, 0.1);
+    }
+    .search-input::placeholder {
+      color: #a0aab8;
+    }
+    .sort-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #4a5b6e;
+      cursor: pointer;
+      user-select: none;
+      white-space: nowrap;
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: 2px solid #d0dae8;
+      background: rgba(255, 255, 255, 0.9);
+      transition: all 0.2s ease;
+    }
+    .sort-label:hover {
+      border-color: #1f3a6b;
+    }
+    .sort-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: #1f3a6b;
+      cursor: pointer;
+    }
+
     .list-item {
-      padding:16px 14px;
-      border-bottom:1px solid #e8edf5;
-      transition:0.2s;
+      padding: 16px 14px;
+      border-bottom: 1px solid #e8edf5;
+      transition: 0.2s;
     }
-    .list-item:last-child{
-      border-bottom:none;
+    .list-item:last-child {
+      border-bottom: none;
     }
-    .list-item:hover{
-      background:rgba(31, 58, 107, 0.04);
+    .list-item:hover {
+      background: rgba(31, 58, 107, 0.04);
     }
-    .list-item a{
-      text-decoration:none;
+    .list-item a {
+      text-decoration: none;
     }
-    .list-title{
-      font-size:1.2rem;
-      color:#1f3a5f;
-      font-weight:600;
-      margin-bottom:6px;
+    .list-title {
+      font-size: 1.2rem;
+      color: #1f3a5f;
+      font-weight: 600;
+      margin-bottom: 6px;
     }
-    .list-meta{
-      font-size:0.9rem;
-      color:#7a8a9e;
+    .list-meta {
+      font-size: 0.9rem;
+      color: #7a8a9e;
     }
-    /* 状态标签 */
     .badge {
       display: inline-block;
       font-size: 0.72rem;
@@ -112,14 +165,34 @@
       color: #1e8449;
       border: 1px solid #a9dfbf;
     }
-    .back-area{
-      display:flex;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:14px;
-      padding-top:16px;
-      border-top:1px solid #e8edf5;
-      align-items:center;
+    .list-item.draft .list-title {
+      color: #2c6e8a;
+    }
+    .list-item.draft .list-title .draft-icon {
+      font-size: 1rem;
+      margin-right: 6px;
+    }
+    .list-item.draft .list-meta {
+      color: #6a8a9a;
+    }
+    .list-item.link-out .list-title {
+      color: #7a4a9a;
+    }
+    .list-item.link-out .list-title .link-icon {
+      font-size: 1rem;
+      margin-right: 6px;
+    }
+    .list-item.link-out .list-meta {
+      color: #9a7aaa;
+    }
+    .back-area {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid #e8edf5;
+      align-items: center;
     }
     .btn {
       display: inline-flex;
@@ -165,6 +238,11 @@
       font-size: 0.9rem;
       color: #bbb;
     }
+    .no-result {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
     @media (max-width: 480px) {
       .header h1 {
         font-size: 2.0rem;
@@ -180,6 +258,16 @@
         width: 100%;
         padding: 10px;
       }
+      .search-bar {
+        flex-direction: column;
+      }
+      .search-input {
+        width: 100%;
+      }
+      .sort-label {
+        width: 100%;
+        justify-content: center;
+      }
     }
   </style>
 </head>
@@ -190,6 +278,13 @@
     <p>📋 全部 aiyou 日记</p>
   </div>
   <div class="card" id="listCard">
+    <div class="search-bar">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍 搜索标题、日期、ID 或内容...">
+      <label class="sort-label">
+        <input type="checkbox" id="sortDesc" checked>
+        按时间顺序逆序排列
+      </label>
+    </div>
     <div id="listContent">
       <div class="loading-box">
         <div class="main-text">⏳ 加载中...</div>
@@ -197,8 +292,8 @@
       </div>
     </div>
     <div class="back-area">
-      <a href="../" class="btn btn-outline">📖 返回阅读页</a>
-      <a href="../../" class="btn btn-outline">🏠 返回首页</a>
+      <a href="../index.html" class="btn btn-outline">📖 返回阅读页</a>
+      <a href="../../index.html" class="btn btn-outline">🏠 返回首页</a>
     </div>
   </div>
 </div>
@@ -206,10 +301,22 @@
   var SUPABASE_URL = 'https://vrmxttqpaaodgqjlwfwq.supabase.co';
   var SUPABASE_KEY = 'sb_publishable_IZEstYDnwdE2-EonDD_uhg_rhq314BL';
 
-  // 加载日记列表，尝试包含 private 字段，若失败则回退
+  var allStories = [];
+  var searchInput = document.getElementById('searchInput');
+  var sortDescCheckbox = document.getElementById('sortDesc');
+
+  function escapeHtml(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function loadStories(callback) {
-    // 第一次尝试：带 private
-    fetch(SUPABASE_URL + '/rest/v1/diaries?select=id,test,date,private&order=id.asc', {
+    fetch(SUPABASE_URL + '/rest/v1/diaries?select=id,test,date,things,private&order=id.asc', {
       headers: {
         'apikey': SUPABASE_KEY,
         'Authorization': 'Bearer ' + SUPABASE_KEY,
@@ -218,9 +325,8 @@
     })
     .then(function(res) {
       if (!res.ok) {
-        // 如果是因为 private 字段不存在导致 400，则回退到不带 private 的查询
         if (res.status === 400) {
-          return fetch(SUPABASE_URL + '/rest/v1/diaries?select=id,test,date&order=id.asc', {
+          return fetch(SUPABASE_URL + '/rest/v1/diaries?select=id,test,date,things&order=id.asc', {
             headers: {
               'apikey': SUPABASE_KEY,
               'Authorization': 'Bearer ' + SUPABASE_KEY,
@@ -242,14 +348,14 @@
           id: item.id,
           test: item.test,
           date: item.date,
+          things: item.things,
           private: item.private !== undefined ? item.private : 0
         };
       });
       callback(null, processed);
     })
     .catch(function(err) {
-      // 二次回退：直接请求不带 private 的版本（全部视为公开）
-      fetch(SUPABASE_URL + '/rest/v1/diaries?select=id,test,date&order=id.asc', {
+      fetch(SUPABASE_URL + '/rest/v1/diaries?select=id,test,date,things&order=id.asc', {
         headers: {
           'apikey': SUPABASE_KEY,
           'Authorization': 'Bearer ' + SUPABASE_KEY,
@@ -266,6 +372,7 @@
             id: item.id,
             test: item.test,
             date: item.date,
+            things: item.things,
             private: 0
           };
         });
@@ -277,36 +384,105 @@
     });
   }
 
-  function renderList(stories) {
+  function isDraft(s) {
+    return s.private === 2;
+  }
+  function isLinkOut(s) {
+    return s.id === 19;
+  }
+
+  function getFilteredSortedStories() {
+    var keyword = searchInput.value.trim().toLowerCase();
+    var filtered = allStories;
+
+    if (keyword) {
+      filtered = allStories.filter(function(s) {
+        var idStr = String(s.id);
+        var title = (s.test || '').toLowerCase();
+        var date = (s.date || '').toLowerCase();
+        var things = (s.things || '').toLowerCase();
+        return idStr.indexOf(keyword) !== -1 ||
+               title.indexOf(keyword) !== -1 ||
+               date.indexOf(keyword) !== -1 ||
+               things.indexOf(keyword) !== -1;
+      });
+    }
+
+    var result = filtered.slice();
+    if (sortDescCheckbox.checked) {
+      result.sort(function(a, b) { return b.id - a.id; });
+    } else {
+      result.sort(function(a, b) { return a.id - b.id; });
+    }
+    return result;
+  }
+
+  function renderList() {
     var box = document.getElementById('listContent');
-    if (!stories || stories.length === 0) {
+    var stories = getFilteredSortedStories();
+
+    if (!allStories || allStories.length === 0) {
       box.innerHTML = `
-        <div style="text-align:center;padding:40px;color:#999;">
+        <div class="no-result">
           <p style="font-size:1.2rem;">📭 暂无日记</p>
           <p style="margin-top:12px;">作者正在准备日记，请稍后再来</p>
         </div>
       `;
       return;
     }
+
+    if (stories.length === 0) {
+      box.innerHTML = `
+        <div class="no-result">
+          <p style="font-size:1.2rem;">🔍 没有找到匹配的日记</p>
+          <p style="margin-top:12px;">试试其他关键词吧</p>
+        </div>
+      `;
+      return;
+    }
+
     var html = '';
     for (var i = 0; i < stories.length; i++) {
       var s = stories[i];
-      var isPrivate = s.private === 1 || s.private === true;
-      // 状态标签：私密显示「🔒 隐藏」，公开显示「🌐 公开」
-      var badge = isPrivate
-        ? '<span class="badge badge-private">🔒 隐藏</span>'
-        : '<span class="badge badge-public">🌐 公开</span>';
-      html += `
-      <div class="list-item">
-        <a href="../?id=${s.id}">
-          <div class="list-title">#${s.id} ${s.test}${badge}</div>
-          <div class="list-meta">📅 ${s.date || '日期不详'}</div>
-        </a>
-      </div>
-      `;
+
+      if (isLinkOut(s)) {
+        html += `
+        <div class="list-item link-out">
+          <a href="../../shsj2026/">
+            <div class="list-title"><span class="link-icon">🔗编辑中</span> #${s.id} ${escapeHtml(s.test)}</div>
+            <div class="list-meta">📅 ${escapeHtml(s.date || '日期不详')} · 点击跳转</div>
+          </a>
+        </div>
+        `;
+      } else if (isDraft(s)) {
+        html += `
+        <div class="list-item draft">
+          <a href="../index.html?id=${s.id}">
+            <div class="list-title"><span class="draft-icon">✍️</span> 正在编写中...</div>
+            <div class="list-meta">📅 ${escapeHtml(s.date || '日期不详')} · 敬请期待</div>
+          </a>
+        </div>
+        `;
+      } else {
+        var isPrivate = s.private === 1 || s.private === true;
+        var badge = isPrivate
+          ? '<span class="badge badge-private">🔒 隐藏</span>'
+          : '<span class="badge badge-public">🌐 公开</span>';
+        html += `
+        <div class="list-item">
+          <a href="../index.html?id=${s.id}">
+            <div class="list-title">#${s.id} ${escapeHtml(s.test)}${badge}</div>
+            <div class="list-meta">📅 ${escapeHtml(s.date || '日期不详')}</div>
+          </a>
+        </div>
+        `;
+      }
     }
     box.innerHTML = html;
   }
+
+  searchInput.addEventListener('input', renderList);
+  sortDescCheckbox.addEventListener('change', renderList);
 
   loadStories(function(err, stories) {
     if (err) {
@@ -318,7 +494,8 @@
       `;
       return;
     }
-    renderList(stories);
+    allStories = stories;
+    renderList();
   });
 
   document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
