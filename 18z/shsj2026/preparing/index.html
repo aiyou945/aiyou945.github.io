@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>十八中 · 社会实践 2026 · 预备工作</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    }
+    .story-content img,
+    .story-content video,
+    .story-content iframe,
+    .story-content embed,
+    .story-content object,
+    .story-content svg {
+      max-width: 100% !important;
+      height: auto !important;
+      display: block;
+      box-sizing: border-box;
+    }
+    body {
+      background: linear-gradient(135deg, #f0f4fa 0%, #d9e2ef 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 20px;
+      position: relative;
+    }
+    .top-right-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 99;
+    }
+    .container {
+      max-width: 820px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    ul,
+    ol {
+      width: 100%;
+      box-sizing: border-box;
+      padding-left: 2em;
+      margin: 0.5em 0;
+    }
+    li {
+      overflow-wrap: anywhere;
+      word-break: normal;
+      white-space: normal !important;
+    }
+    .header {
+      text-align: center;
+      padding: 40px 30px 30px;
+      background: rgba(255, 255, 255, 0.70);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(44, 82, 130, 0.10);
+      margin-bottom: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+    .header h1 {
+      font-size: 2.6rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #1f3a6b, #b8860b);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+    .header p {
+      font-size: 1.2rem;
+      color: #4a5b6e;
+      letter-spacing: 6px;
+      font-weight: 300;
+      border-top: 2px solid #d4c5a6;
+      display: inline-block;
+      padding-top: 10px;
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      border-radius: 8px;
+      padding: 32px 34px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 8px rgba(44, 82, 130, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+    }
+    .story-title {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: #1f3a5f;
+      border-left: 6px solid #d4af37;
+      padding-left: 16px;
+      margin-bottom: 12px;
+    }
+    .story-meta {
+      font-size: 0.9rem;
+      color: #7a8a9e;
+      margin-bottom: 20px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e8edf5;
+      padding-left: 22px;
+    }
+    .story-content {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #2d3a4b;
+      margin-bottom: 24px;
+    }
+    .story-content p {
+      margin-bottom: 14px;
+    }
+    .nav-area {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-top: 16px;
+      border-top: 1px solid #e8edf5;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #1f3a6b;
+      color: white;
+      padding: 10px 24px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 12px rgba(31, 58, 107, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+    }
+    .btn:hover {
+      background: #0f2a50;
+      transform: scale(1.03);
+      box-shadow: 0 8px 20px rgba(31, 58, 107, 0.35);
+    }
+    .btn-outline {
+      background: transparent;
+      color: #1f3a6b;
+      border: 2px solid #1f3a6b;
+      box-shadow: none;
+    }
+    .btn-outline:hover {
+      background: #1f3a6b;
+      color: white;
+    }
+    .story-content a{
+        text-decoration: none;
+    }
+    .btn-disabled {
+      background: #b0b8c5 !important;
+      color: #fff !important;
+      cursor: not-allowed !important;
+      box-shadow: none !important;
+      pointer-events: none !important;
+      opacity: 0.6 !important;
+    }
+    .nav-info {
+      font-size: 0.9rem;
+      color: #5f6b7a;
+      text-align: center;
+    }
+    .back-home {
+      text-align: center;
+      margin-top: 20px;
+    }
+    .loading-box {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+    .loading-box .main-text {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    .loading-box .sub-text {
+      font-size: 0.9rem;
+      color: #bbb;
+    }
+    @media (max-width: 480px) {
+      .header h1 {
+        font-size: 2.0rem;
+      }
+      .card {
+        padding: 24px 18px;
+      }
+      .story-title {
+        font-size: 1.4rem;
+      }
+      .nav-area {
+        flex-direction: column;
+        gap: 12px;
+      }
+      .btn {
+        width: 100%;
+        padding: 10px;
+      }
+      .top-right-btn .btn {
+        padding:6px 14px;
+        font-size:0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>日记</h1>
+    <p>📖 aiyou的日记</p>
+  </div>
+  <div class="card" id="storyCard">
+    <div id="storyContent">
+      <div class="story-content">
+        <div class="story-title">社会实践 2026 秋 · 准备工作</div>
+        <p>若想直接查看最重要的如何准备，建议直接翻到第 5 大点 aiyou 自己的总结，第 1~4 点都只能作为参考依据</p>
+        <h3>1.社会实践基地基本信息</h3>
+        <p>名称：华天国防社会实践基地<br>地点：福建省福州市晋安区<br>公开信息：可以学习国防知识，设有展馆等<br>活动时长：5 天 4 夜</p>
+        <h3>2.AI 提供的信息</h3>
+        <p><strong>豆包提供的资料</strong></p><br>
+        <img src="../../diaries-public/shsj.png"><br>
+        <h3>3.同学传递的相关信息</h3>
+        <ol><li>该基地饭菜里可能有虫子</li><li>澡堂是几个人一起洗澡，环境不好，只有布帘子挡着，很容易社死</li><li>听说上一届有成功带电子产品进入的经历，试图尝试，分开藏在宿舍不同地方</li><li>教官两极分化，有的严厉有的较为宽松</li><li>山里温度很冷，社会实践的 5 天温度一天比一天低，山里体感温度可能不到 10 摄氏度</li><li>宿舍不怎么样，床板地下曾经有一些不可名状物质</li></ol>
+        <p><strong>Sb 提供的信息</strong></p>
+        <p>来源于 Sb 的网站 https://icc.gt.tc/I_am_Resistance/fz18_shsj/，仅为参考</p>
+        <ol><li>建议自己带床单被套，床板上有头发脚皮等污渍</li><li>批次差异，小学和初中的待遇可能不是一个量级</li><li>6 号楼厕所脏、多人共用、只有帘子没门</li><li>有的宿舍床板底下大部分有小黄文、不明液体、<del>ymx</del></li><li>小卖部物价不贵，差价 1~2 元</li></ol>
+        <p>部分活动透露：</p>
+        <img src="./activities-pre.png">
+        <h3>4.与学长 xy 的问答</h3>
+        <p><strong><font color="orange">Q：</font></strong>教官的严厉程度怎么样？</p>
+        <p><strong><font color="red">A：</font></strong>两极分化吧，段教官会严，班教官看运气……</p>
+        <p><strong><font color="orange">Q：</font></strong>可以藏手表吗，具体藏在哪里？</p>
+        <p><strong><font color="red">A：</font></strong>没藏过，有电子设备扫描仪，查出来是当场销毁（销毁！！）</p>
+        <p><strong><font color="orange">Q：</font></strong>饮食听说不怎么样，吃饭时间有什么具体要求吗？</p>
+        <p><strong><font color="red">A：</font></strong>忘了，有训练时吃太久可能站队列，如果有说吃完直接午休/回宿舍整理就没事。</p>
+        <p><strong><font color="orange">Q：</font></strong>具体活动有哪些，怎么样？</p>
+        <p><strong><font color="red">A：</font></strong>不错，小心别丢东西，军姿时间大概三分之一左右。</p>
+        <h3>5.aiyou 的具体规划</h3>
+        <p>aiyou 会尝试带手表去录制素材，money 也会带一些，录制完的素材尽可能导入到日记里（即 /18z/shsj2026/exploring/），如果被教官扫出来就直接上交，避免造成巨大财产损失……</p>
+        <p>这是几天的天气，可以翻阅一下，一天比一天冷，最后一天达到了 13 摄氏度，山区的体感温度可能更低，所以 aiyou 为前两天带了两套薄的睡衣，后三天则是厚的秋衣；外套尽量选择一件薄的和一件厚的，校服外套是必带的，根据温度决定；洗澡尽量不进行，如果前两天实在出汗再去洗，注意卫生，不要着凉了是关键；至于其他，只能尽量听教官的话了，看看队友给不给力吧，毕竟俗话说“天时地利人和”。对了，别忘了带一次性的洗漱用具，床单被套也建议自带一次性的（虽然 aiyou 没有条件带，还是提醒大家一下，以防万一）</p>
+        <img src="weather.jpg" width="400x">
+      </div>
+    </div>
+  </div>
+  <div class="back-home">
+    <a href="../index.html" class="btn btn-outline" id="backHomeLink">🏠 返回首页</a>
+  </div>
+</div>
+
+<script>
+  var SUPABASE_URL = 'https://vrmxttqpaaodgqjlwfwq.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_IZEstYDnwdE2-EonDD_uhg_rhq314BL';
+  var TOKEN_SALT = 'sbz_secret_salt_2025';
+
+  document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+
+  document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'F12' ||
+        (e.ctrlKey && e.key === 'u') ||
+        (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J'))) {
+      e.preventDefault();
+      return false;
+    }
+  });
+</script>
+</body>
+</html>
